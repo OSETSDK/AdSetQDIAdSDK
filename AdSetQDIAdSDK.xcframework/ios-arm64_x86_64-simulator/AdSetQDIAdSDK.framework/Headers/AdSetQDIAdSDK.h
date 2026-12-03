@@ -8,7 +8,6 @@
 #import <AdSetQDIAdSDK/AdSetQDIPublicLoadingDelegate.h>
 #import <AdSetQDIAdSDK/AdSetQDISDKConfiguration.h>
 #import <AdSetQDIAdSDK/AdSetQDIDebuggerConfig.h>
-#import <AdSetQDIAdSDK/AdSetQDIDeviceInfoList.h>
 #import <AdSetQDIAdSDK/AdSetQDIDebuggerConfigDefine.h>
 #import <AdSetQDIAdSDK/AdSetQDIShowConfig.h>
 #import <AdSetQDIAdSDK/AdSetQDIAPI.h>

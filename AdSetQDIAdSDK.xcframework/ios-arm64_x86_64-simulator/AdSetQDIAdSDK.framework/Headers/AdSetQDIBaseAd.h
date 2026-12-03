@@ -17,6 +17,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @class UIViewController;
 
+FOUNDATION_EXPORT NSString * const kAdSetQDIS2SAdmPayloadKey;
+
 @interface AdSetQDIBaseAd : NSObject
 
 @property (nonatomic, copy, nullable) NSString *placementId;
@@ -27,10 +29,23 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, strong, nullable) AdSetQDIAdRequest *adRequest;
 
+/// Controls the dispatch queue for these loading callbacks:
+/// - `- (void)onAdLoaded:(AdSetQDIBaseAd *)item;`
+/// - `- (void)onAdLoadFail:(AdSetQDIBaseAd *)item error:(NSError *)error;`
+/// - `- (void)onAdLoaded:(AdSetQDISplashAd *)item isTimeout:(BOOL)isTimeout;` (Splash only)
+/// The default value is `NO`: callbacks are dispatched asynchronously on the SDK background loading queue.
+/// Set to `YES` to dispatch these callbacks asynchronously on the main queue. UIView-based delegates and Native/Banner UI callback paths remain on the main queue.
+/// Configure this property before calling `load`. Changes after loading starts are unsupported and may cause thread-safety issues.
+@property (nonatomic, assign) BOOL callbackOnMainThread;
+
 /// generate params for adx
 + (void)generateHBParamWithExtraDic:(nullable NSDictionary *)extraDic
                              format:(AdSetQDIAdFormat)format
                            complete:(nonnull void(^)(NSDictionary *headerBiddingParams))complete;
+
++ (void)requestS2SBuyerUidWithPlacementId:(nonnull NSString *)placementId
+                                     extra:(nullable NSDictionary *)extra
+                                completion:(nonnull void (^)(NSString *_Nullable buyerUid, NSError *_Nullable error))completion;
 
 + (void)forceCloseAdIfNeeded;
 

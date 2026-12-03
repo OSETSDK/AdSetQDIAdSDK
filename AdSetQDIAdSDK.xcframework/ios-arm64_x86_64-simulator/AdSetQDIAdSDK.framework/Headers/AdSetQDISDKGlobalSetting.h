@@ -32,7 +32,7 @@ extern NSString *const kAdSetQDIDeviceDataInfoOrientKey; //Screen orientation
 extern NSString *const kAdSetQDIDeviceDataInfoIDFAKey; //idfa
 extern NSString *const kAdSetQDIDeviceDataInfoIDFVKey; //idfv
 extern NSString *const kAdSetQDIDeviceDataInfoSIMCardStateKey; //sim card status
-extern NSString *const kAdSetQDIDeviceDataInfoBatteryKey; //sim card status
+extern NSString *const kAdSetQDIDeviceDataInfoBatteryKey; // battery info
 extern NSString *const kAdSetQDIDeviceDataInfoSensorDeny; // shake event
 extern NSString *const kAdSetQDIDeviceDataInfoGyroscopeDeny; // twist event
 
@@ -74,7 +74,7 @@ typedef NS_ENUM(NSUInteger, AdSetQDIDomainServiceType) {
 @property (nonatomic, strong) UIView *directlySplashAdCustomCTAView;
 /// Splash Video Mute Icon hidden, Not hidden by default,  Only for DirectlyAd
 @property (nonatomic, assign) BOOL directlySplashAdVideoMuteIconHidden;
-/// Whether to pause the countdown after clicking on the  Splash ad to jump, the default is NO, Only for adsetqdiadsdk ADX、DirectlyAd and Cross Promotion
+/// Whether to pause the countdown after clicking on the  Splash ad to jump, The default setting is policy control, Only for adsetqdiadsdk ADX、DirectlyAd and Cross Promotion
 @property (nonatomic, assign) AdSetQDISplashAdClickResultType splashAdClickResultType;
 /// Whether deep reward is enabled (new templates such as task card); default is YES. If set to NO, task card template is disabled and falls back to legacy rendering.
 @property (nonatomic, assign) BOOL deepRewardEnabled;
@@ -130,8 +130,12 @@ typedef NS_ENUM(NSUInteger, AdSetQDIDomainServiceType) {
 - (void)setDenySensor:(BOOL)isShakeEnabled extra:(NSDictionary *)extra;
 
 #pragma mark - DeviceInfo
-/// set location longitude
-- (void)setLocationLongitude:(double)longitude dimension:(double)dimension;
+/// set location longitude/latitude
+- (void)setLocationLongitude:(double)longitude dimension:(double)dimension __attribute__((deprecated("Use setLocationLongitude:latitude:")));
+
+/// set location longitude/latitude
+- (void)setLocationLongitude:(double)longitude latitude:(double)latitude;
+
 - (void)setDebuggerConfig:(void(^_Nullable)(AdSetQDIDebuggerConfig * _Nullable debuggerConfig))debuggerConfigBlock;
 
 @end

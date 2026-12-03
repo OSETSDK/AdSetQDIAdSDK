@@ -26,7 +26,6 @@ NS_ASSUME_NONNULL_BEGIN
 + (void)logWarning:(NSString *)warning type:(AdSetQDILogType)type;
 + (void)logError:(NSString *)error type:(AdSetQDILogType)type;
 + (void)logNetworkString:(NSString *)networkString typeString:(NSString *)typeString;
-+ (void)logDeviceInfo;
 
 /// for External message
 /// @param message pStr

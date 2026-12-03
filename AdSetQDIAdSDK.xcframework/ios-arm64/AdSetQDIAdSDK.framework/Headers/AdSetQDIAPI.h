@@ -62,19 +62,6 @@ extern NSString *const kAdSetQDICustomDataChannelKey;//string
 extern NSString *const kAdSetQDICustomDataSubchannelKey;//string
 extern NSString *const kAdSetQDICustomDataSegmentIDKey;//int
 
-typedef NS_ENUM(NSInteger, AdSetQDIUserLocation) {
-    AdSetQDIUserLocationUnknown = 0,
-    AdSetQDIUserLocationInEU = 1,
-    AdSetQDIUserLocationOutOfEU = 2
-};
-
-typedef NS_ENUM(NSInteger, AdSetQDIDataConsentSet) {
-    //Let it default to forbidden if not set
-    AdSetQDIDataConsentSetUnknown = 0,
-    AdSetQDIDataConsentSetPersonalized = 1,
-    AdSetQDIDataConsentSetNonpersonalized = 2
-};
-
 typedef NS_ENUM(NSInteger, AdSetQDIBUAdLoadType) {
     AdSetQDIBUAdLoadTypeUnknown = -1, // Unknown
     AdSetQDIBUAdLoadTypePreload = 1, // Preload resources
@@ -105,7 +92,6 @@ typedef NS_ENUM(NSInteger, AdSetQDIAdLogoPosition) {
 
 @interface AdSetQDIAPI : NSObject
 
-@property (nonatomic, readonly) AdSetQDIDataConsentSet dataConsentSet;
 @property (nonatomic, readonly) NSString *appID;
 @property (nonatomic, readonly) NSString *appKey;
 
@@ -116,13 +102,9 @@ typedef NS_ENUM(NSInteger, AdSetQDIAdLogoPosition) {
 /// @param logEnabled - log status
 + (void)setLogEnabled:(BOOL)logEnabled;
 
-/// Log enabled
+/// Log cahce enabled
 /// @param cacheEnabled log localCache status
 + (void)logLocalCacheEnabled:(BOOL)cacheEnabled;
-
-/// print test info log
-/// include idfa,idfv
-+ (void)testModeInfo;
 
 /// get SDK version
 + (NSString *)version;
@@ -140,10 +122,8 @@ typedef NS_ENUM(NSInteger, AdSetQDIAdLogoPosition) {
 /// get ps id
 - (nullable NSString *)psID;
 
-- (void)setAdDataConsentSet:(AdSetQDIDataConsentSet)dataConsentSet;
-
 /// set personalized recommendation state
-/// @param state - 1 is to close personalized recommendation, other values or not set to open
+/// @param state - AdSetQDINonpersonalizedAdStateType is to close personalized recommendation, other values or not set to open
 - (void)setPersonalizedAdState:(AdSetQDIPersonalizedAdState)state;
 
 /// get personalized recommendation state
@@ -151,5 +131,4 @@ typedef NS_ENUM(NSInteger, AdSetQDIAdLogoPosition) {
 
 NS_ASSUME_NONNULL_END
 @end
-
 

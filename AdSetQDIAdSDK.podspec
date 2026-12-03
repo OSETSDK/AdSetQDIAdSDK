@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name         = "AdSetQDIAdSDK"
-  s.version      = "6.5.75.3"
+  s.version      = "6.5.91"
   s.summary      = "AdSet广告对接聚合类"
   s.description  = <<-DESC
                     AdSetQDIAdSDK 是一个专业的广告聚合SDK，提供高效的广告展示和收益优化功能。

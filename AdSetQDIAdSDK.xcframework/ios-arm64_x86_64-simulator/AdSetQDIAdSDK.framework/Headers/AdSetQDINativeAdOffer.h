@@ -50,9 +50,9 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign, readonly) CGFloat videoAspectRatio;
 /// video duration, in second, if there is no value, return 0
 @property (nonatomic, assign, readonly) CGFloat videoDuration;
-/// main image width
+/// main image width, in points (pt)
 @property (nonatomic, assign, readonly) CGFloat mainImageWidth;
-/// main image height
+/// main image height, in points (pt)
 @property (nonatomic, assign, readonly) CGFloat mainImageHeight;
 /// TemplateView Type
 @property (nonatomic, assign, readonly) NSInteger expressType;
